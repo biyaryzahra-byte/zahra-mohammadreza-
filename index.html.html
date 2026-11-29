@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>کارت دعوت دیجیتال عروسی زهرا بیاری و محمد رضا عبدی | ۲ دی</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Noto Nastaliq Urdu, Vazirmatn & Great Vibes + IranNastaliq CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+
+  <style>
+    @font-face {
+      font-family: 'IranNastaliq';
+      src: url('https://cdn.fontcdn.ir/Font/Persian/IranNastaliq/IranNastaliq.woff2') format('woff2'),
+           url('https://cdn.fontcdn.ir/Font/Persian/IranNastaliq/IranNastaliq.woff') format('woff'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/iran-nastaliq@master/IranNastaliq.woff2') format('woff2'),
+           url('https://raw.githubusercontent.com/rastikerdar/iran-nastaliq/master/IranNastaliq.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* تایپوگرافی نستعلیق اصیل با ارتفاع خط استاندارد برای جلوگیری از بریدگی کشیده‌ها */
+    .font-nastaliq {
+      font-family: 'IranNastaliq', 'Noto Nastaliq Urdu', serif;
+      line-height: 2.35;
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+    }
+    .font-vazir {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    /* بافت کاغذ کتان کرم روشن مشابه کارت چاپی */
+    .linen-paper {
+      background-color: #faf6ef;
+      background-image: 
+        radial-gradient(rgba(139, 108, 78, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(139, 108, 78, 0.05) 1px, #faf6ef 0),
+        repeating-linear-gradient(0deg, rgba(160, 130, 95, 0.035) 0px, rgba(160, 130, 95, 0.035) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(160, 130, 95, 0.035) 0px, rgba(160, 130, 95, 0.035) 1px, transparent 1px, transparent 3px);
+      background-size: 20px 20px, 20px 20px, 4px 4px, 4px 4px;
+      background-position: 0 0, 10px 10px, 0 0, 0 0;
+    }
+
+    /* بافت مخمل زرشکی برجسته با نقوش اسلیمی */
+    .velvet-bg {
+      background-color: #4f0a16;
+      background-image: 
+        radial-gradient(circle at 30% 25%, rgba(128, 22, 41, 0.72) 0%, rgba(45, 5, 12, 0.96) 85%),
+        url("data:image/svg+xml,%3Csvg width='76' height='76' viewBox='0 0 76 76' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M38 8 C48 8 53 18 48 28 C58 23 68 28 68 38 C68 48 58 53 48 48 C53 58 48 68 38 68 C28 68 23 58 28 48 C18 53 8 48 8 38 C8 28 18 23 28 28 C23 18 28 8 38 8 Z' fill='none' stroke='%23240308' stroke-width='1.4' opacity='0.45'/%3E%3Ccircle cx='38' cy='38' r='5.5' fill='none' stroke='%23d4af37' stroke-width='0.6' opacity='0.14'/%3E%3C/svg%3E");
+    }
+
+    /* دروازه ورود تمام‌صفحه (Velvet Gate) */
+    #velvet-gate {
+      transition: opacity 1.1s ease-in-out, visibility 1.1s ease-in-out;
+    }
+    #velvet-gate.gate-opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* انیمیشن باز شدن فلپ مخملی موج‌دار سمت چپ */
+    .velvet-flap-left {
+      transition: transform 1.35s cubic-bezier(0.65, 0, 0.35, 1), opacity 1.1s ease;
+      transform-origin: left center;
+    }
+    .gate-opened .velvet-flap-left {
+      transform: translateX(-110%) rotateY(-28deg);
+      opacity: 0;
+    }
+
+    /* انیمیشن باز شدن بخش راست دروازه */
+    .gate-right-panel {
+      transition: transform 1.35s cubic-bezier(0.65, 0, 0.35, 1), opacity 1.1s ease;
+      transform-origin: right center;
+    }
+    .gate-opened .gate-right-panel {
+      transform: translateX(110%) rotateY(28deg);
+      opacity: 0;
+    }
+
+    /* انیمیشن نخ‌های طلایی */
+    .gold-strings-layer {
+      transition: transform 0.85s ease, opacity 0.7s ease;
+    }
+    .gate-opened .gold-strings-layer {
+      transform: scale(1.15);
+      opacity: 0;
+    }
+
+    /* مهر موم طلایی سه بعدی */
+    .wax-seal-3d {
+      background: radial-gradient(circle at 32% 28%, #f8e294 0%, #cfa341 44%, #916918 84%, #634408 100%);
+      box-shadow: 
+        0 14px 32px rgba(0, 0, 0, 0.65),
+        inset 0 2px 6px rgba(255, 250, 220, 0.85),
+        inset 0 -5px 10px rgba(65, 42, 4, 0.85);
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.65s ease;
+    }
+    .wax-seal-3d:hover {
+      transform: scale(1.07) rotate(-4deg);
+    }
+    .gate-opened .wax-seal-container {
+      transform: scale(0.3) rotate(55deg);
+      opacity: 0;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(232, 197, 94, 0.6), 0 14px 32px rgba(0,0,0,0.65); }
+      50% { box-shadow: 0 0 0 18px rgba(232, 197, 94, 0), 0 16px 36px rgba(0,0,0,0.7); }
+    }
+    .seal-pulse-anim {
+      animation: sealPulse 2.3s infinite;
+    }
+
+    /* انیمیشن اسکرول-ریویل بخش‌های کارت دیجی‌پستال */
+    .digi-section {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .digi-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* اکولایزر موسیقی زنده */
+    .eq-bar {
+      width: 3px;
+      background-color: #f3d678;
+      border-radius: 9999px;
+      animation: eqBounce 0.9s ease-in-out infinite alternate;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+    .paused .eq-bar {
+      animation-play-state: paused;
+      height: 4px !important;
+    }
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 15px; }
+    }
+
+    /* ذرات درخشان طلایی شناور */
+    .gold-sparkle {
+      position: fixed;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(252,235,172,0.95) 0%, rgba(212,175,55,0) 72%);
+      pointer-events: none;
+      animation: sparkleFloat linear infinite;
+      z-index: 40;
+    }
+    @keyframes sparkleFloat {
+      0% { transform: translateY(102vh) scale(0.5); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(-8vh) scale(1.25); opacity: 0; }
+    }
+
+    /* اسکرول نرم و اسنپ ملایم */
+    html {
+      scroll-behavior: smooth;
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #29050c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c59b3c;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen velvet-bg text-[#4a151e] flex justify-center overflow-x-hidden selection:bg-[#691423] selection:text-[#faf6ef]">
+
+  <!-- ذرات طلایی شناور -->
+  <div id="sparkles-layer" aria-hidden="true"></div>
+
+  <!-- پخش‌کننده صوتی اصلی قطعه «عشوه - بیژن مرتضوی» -->
+  <audio id="eshveh-audio-el" loop preload="auto" playsinline>
+    <source src="https://dl.gisomusic.com/Music/1402/06/14/Bijan%20Mortazavi%20-%20Eshveh.mp3" type="audio/mpeg">
+    <source src="https://dl2.sarimusic.net/Old/1396/08/09/Bi/Bijan%20Mortazavi%20-%20Bijan%202%20(Khodaye%20Mastoon)/Bijan%20Mortazavi%20-%20Bijan%202%20(Khodaye%20Mastoon)/07-%20Eshveh.mp3" type="audio/mpeg">
+    <source src="https://bkalam.ir/wp-content/uploads/2024/03/Bijan-Mortazavi-Eshveh.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ==================== ۱. دروازه ورود مخملی و مهر موم (Velvet Gate) ==================== -->
+  <div id="velvet-gate" class="fixed inset-0 z-50 flex items-center justify-center velvet-bg overflow-hidden">
+    <div class="relative w-full max-w-[480px] h-full sm:h-[92vh] sm:rounded-[34px] overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.85)] border border-[#d4af37]/40 linen-paper flex items-center justify-center">
+      
+      <!-- سمت راست پس‌زمینه کاغذ کتان در حالت بسته (نمای مونوگرام Z & M در گوشه بالا راست مشابه کارت چاپی) -->
+      <div class="gate-right-panel absolute inset-0 linen-paper p-6 flex flex-col justify-between">
+        <div class="flex justify-start">
+          <div class="flex flex-col items-center text-[#5c1924] opacity-90">
+            <div class="relative w-24 h-20 flex items-center justify-center">
+              <svg class="absolute inset-0 w-full h-full text-[#7a3b2e]" viewBox="0 0 120 100" fill="none">
+                <path d="M72 12 C62 24 55 38 48 54" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                <ellipse cx="66" cy="18" rx="4" ry="2" transform="rotate(-30 66 18)" stroke="currentColor" stroke-width="1.1"/>
+                <ellipse cx="75" cy="22" rx="4" ry="2" transform="rotate(20 75 22)" stroke="currentColor" stroke-width="1.1"/>
+                <ellipse cx="59" cy="28" rx="4" ry="2" transform="rotate(-35 59 28)" stroke="currentColor" stroke-width="1.1"/>
+                <path d="M56 58 C50 70 46 80 42 90" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                <ellipse cx="47" cy="70" rx="4" ry="2" transform="rotate(-25 47 70)" stroke="currentColor" stroke-width="1.1"/>
+                <ellipse cx="55" cy="74" rx="4" ry="2" transform="rotate(25 55 74)" stroke="currentColor" stroke-width="1.1"/>
+              </svg>
+              <div class="relative z-10 flex items-center gap-2.5 font-script text-3xl text-[#4f141e]">
+                <span class="-translate-y-1">Z</span>
+                <span class="translate-y-1.5">M</span>
+              </div>
+            </div>
+            <span class="font-vazir text-[10px] font-semibold text-[#5c1924]">Zahra &amp; Mohammad Reza</span>
+            <span class="font-vazir text-[9px] tracking-widest text-[#7a3b2e]" dir="ltr">02 | Dey | 1405</span>
+          </div>
+        </div>
+
+        <div class="text-left pl-2 opacity-75">
+          <p class="font-nastaliq text-2xl text-[#5c1924]">دعوتنامه جشن وصال</p>
+        </div>
+      </div>
+
+      <!-- فلپ مخملی زرشکی موج‌دار سمت چپ + گل خشک پامپاس و ژیپسوفیلا -->
+      <div class="velvet-flap-left absolute inset-y-0 left-0 w-[62%] h-full z-10">
+        <svg class="w-full h-full drop-shadow-[10px_0_22px_rgba(0,0,0,0.65)]" viewBox="0 0 300 750" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id="gateVelvetGrad" cx="35%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#821d30" />
+              <stop offset="55%" stop-color="#580e1c" />
+              <stop offset="100%" stop-color="#33050e" />
+            </radialGradient>
+            <pattern id="gateDamask" width="60" height="60" patternUnits="userSpaceOnUse">
+              <path d="M30 5 C38 5 42 13 38 21 C46 17 54 21 54 30 C54 39 46 43 38 39 C42 47 38 55 30 55 C22 55 18 47 22 39 C14 43 6 39 6 30 C6 21 14 17 22 21 C18 13 22 5 30 5 Z" fill="none" stroke="#240309" stroke-width="1.4" opacity="0.48"/>
+              <circle cx="30" cy="30" r="4.5" fill="none" stroke="#240309" stroke-width="1" opacity="0.45"/>
+            </pattern>
+          </defs>
+          <!-- برش موج‌دار ارگانیک مشابه کارت چاپ‌شده -->
+          <path d="M0,0 L195,0 C210,38 228,55 222,98 C216,140 248,178 262,232 C275,286 286,340 284,394 C282,448 270,502 254,566 C238,630 220,692 200,750 L0,750 Z" fill="url(#gateVelvetGrad)" />
+          <path d="M0,0 L195,0 C210,38 228,55 222,98 C216,140 248,178 262,232 C275,286 286,340 284,394 C282,448 270,502 254,566 C238,630 220,692 200,750 L0,750 Z" fill="url(#gateDamask)" />
+          <path d="M195,0 C210,38 228,55 222,98 C216,140 248,178 262,232 C275,286 286,340 284,394 C282,448 270,502 254,566 C238,630 220,692 200,750" fill="none" stroke="#e5c158" stroke-opacity="0.35" stroke-width="1.6" />
+        </svg>
+
+        <!-- دسته گل خشک تزئینی پشت مهر موم -->
+        <svg class="absolute top-[23%] right-[-16px] w-44 h-64 pointer-events-none drop-shadow-lg" viewBox="0 0 220 280" fill="none">
+          <!-- ساقه‌های گندم و پامپاس کرم -->
+          <g opacity="0.94">
+            <path d="M175 215 Q130 140 60 50" stroke="#dec9a4" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="92" cy="92" rx="8" ry="27" transform="rotate(-38 92 92)" fill="#ede0c7"/>
+            <ellipse cx="68" cy="62" rx="6" ry="20" transform="rotate(-38 68 62)" fill="#f5ebd8"/>
+            
+            <path d="M180 218 Q155 125 125 28" stroke="#d1b890" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="145" cy="90" rx="9" ry="30" transform="rotate(-18 145 90)" fill="#ead9bc"/>
+            <ellipse cx="130" cy="50" rx="7" ry="22" transform="rotate(-18 130 50)" fill="#f4ead6"/>
+
+            <path d="M172 220 Q105 172 26 135" stroke="#d1b890" stroke-width="1.8" stroke-linecap="round"/>
+            <ellipse cx="80" cy="158" rx="7" ry="24" transform="rotate(-64 80 158)" fill="#e8d6b8"/>
+            <ellipse cx="45" cy="143" rx="5" ry="18" transform="rotate(-64 45 143)" fill="#f4ead6"/>
+          </g>
+          <!-- شکوفه‌های ریز ژیپسوفیلا زرشکی -->
+          <g>
+            <path d="M178 218 Q158 165 142 120" stroke="#751629" stroke-width="1.8"/>
+            <path d="M182 218 Q175 160 172 112" stroke="#751629" stroke-width="1.8"/>
+            <path d="M175 220 Q142 180 116 150" stroke="#751629" stroke-width="1.6"/>
+            <circle cx="142" cy="120" r="5" fill="#c21f47"/>
+            <circle cx="152" cy="132" r="6" fill="#a31538"/>
+            <circle cx="133" cy="136" r="4.5" fill="#d42c56"/>
+            <circle cx="172" cy="112" r="5.5" fill="#b0173d"/>
+            <circle cx="164" cy="126" r="6.5" fill="#cc254e"/>
+            <circle cx="180" cy="133" r="5" fill="#9c1234"/>
+            <circle cx="156" cy="150" r="6" fill="#c21f47"/>
+            <circle cx="170" cy="154" r="5.5" fill="#941030"/>
+            <circle cx="120" cy="150" r="5" fill="#cc254e"/>
+            <circle cx="136" cy="160" r="6" fill="#ab163b"/>
+            <circle cx="148" cy="172" r="5.5" fill="#c41f48"/>
+            <circle cx="163" cy="176" r="6" fill="#9c1234"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- نخ‌های طلایی سه رشته‌ای متقاطع -->
+      <svg class="gold-strings-layer absolute inset-0 w-full h-full z-20 pointer-events-none" viewBox="0 0 480 800" preserveAspectRatio="none">
+        <line x1="0" y1="350" x2="262" y2="412" stroke="#d4af37" stroke-width="2.2" />
+        <line x1="0" y1="412" x2="262" y2="412" stroke="#f5dc84" stroke-width="2.5" />
+        <line x1="0" y1="474" x2="262" y2="412" stroke="#b58824" stroke-width="2.2" />
+        
+        <line x1="262" y1="412" x2="480" y2="390" stroke="#d4af37" stroke-width="2.2" />
+        <line x1="262" y1="412" x2="480" y2="415" stroke="#f5dc84" stroke-width="2.5" />
+        <line x1="262" y1="412" x2="480" y2="440" stroke="#b58824" stroke-width="2.2" />
+      </svg>
+
+      <!-- مهر موم طلایی برجسته مرکزی و متن راهنمای نستعلیق -->
+      <div class="wax-seal-container relative z-30 flex flex-col items-center translate-x-[-14px] translate-y-[12px]">
+        <button onclick="openDigitalInvitation()" aria-label="باز کردن کارت دعوت و پخش موسیقی"
+          class="wax-seal-3d seal-pulse-anim w-32 h-32 rounded-full flex items-center justify-center cursor-pointer border-4 border-[#b5892a]/75 focus:outline-none">
+          <div class="w-24 h-24 rounded-full border-2 border-[#704e0c]/45 flex flex-col items-center justify-center text-center px-1">
+            <span class="font-script text-[26px] leading-none text-[#543705] drop-shadow-[0_1px_0_rgba(255,246,204,0.85)] select-none">
+              Save The
+            </span>
+            <span class="font-script text-[26px] leading-none text-[#543705] drop-shadow-[0_1px_0_rgba(255,246,204,0.85)] select-none">
+              Date
+            </span>
+            <span class="font-vazir text-[10px] font-bold text-[#543705]/90 mt-1">دعوتنامه</span>
+          </div>
+        </button>
+
+        <button onclick="openDigitalInvitation()"
+          class="mt-6 bg-[#29050c]/90 backdrop-blur-md text-[#f8e39e] border border-[#d4af37]/55 px-5 py-2 rounded-full shadow-2xl hover:bg-[#3f0913] transition">
+          <span class="font-nastaliq text-xl sm:text-2xl block leading-relaxed">
+            برای باز کردن کارت و پخش موسیقی، مهر موم را لمس کنید
+          </span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== ۲. نوار پخش‌کننده شناور موسیقی (Floating Music Pill) ==================== -->
+  <div id="floating-music-pill" class="fixed top-3 left-1/2 -translate-x-1/2 w-[94%] max-w-[460px] z-40 transition-all duration-700 opacity-0 -translate-y-6 pointer-events-none">
+    <div class="bg-[#33060f]/90 backdrop-blur-md border border-[#d4af37]/45 rounded-2xl px-3.5 py-2.5 shadow-[0_12px_35px_rgba(0,0,0,0.65)] text-[#faf6ef]">
+      <div class="flex items-center justify-between gap-2.5">
+        <!-- دکمه پخش / توقف -->
+        <button onclick="toggleMusic()" aria-label="پخش یا توقف موسیقی"
+          class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#b8892c] to-[#f4d87e] text-[#33060f] flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition shrink-0">
+          <svg id="pill-icon-play" class="w-4 h-4 translate-x-[-1px] hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="pill-icon-pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+
+        <!-- عنوان آهنگ و اکولایزر -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 truncate">
+              <div id="eq-container" class="flex items-end gap-[2px] h-4 shrink-0">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+              </div>
+              <span class="font-vazir text-xs sm:text-sm font-semibold text-[#f5da87] truncate">
+                عشوه - بیژن مرتضوی
+              </span>
+            </div>
+            <span id="audio-source-badge" class="font-vazir text-[10px] text-[#ebd9b9]/90 bg-[#580e1c] px-2 py-0.5 rounded-full shrink-0">
+              در حال پخش
+            </span>
+          </div>
+          <!-- نوار پیشرفت تعاملی -->
+          <div onclick="seekAudioTrack(event)" title="جابه‌جایی زمان آهنگ" class="w-full bg-[#1f0308] h-1.5 rounded-full overflow-hidden mt-1.5 cursor-pointer">
+            <div id="pill-progress-bar" class="bg-gradient-to-l from-[#f5da87] to-[#b8892c] h-full w-0 transition-all duration-200 rounded-full"></div>
+          </div>
+        </div>
+
+        <!-- دکمه تنظیم فایل MP3 یا لینک مستقیم آهنگ -->
+        <button onclick="toggleAudioSettingsPanel()" title="تنظیم فایل یا لینک آهنگ عشوه" class="p-2 rounded-xl bg-[#540d1a] hover:bg-[#6e1223] border border-[#d4af37]/35 text-[#f5da87] transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- پنل کشویی تنظیم فایل صوتی دلخواه یا لینک MP3 -->
+      <div id="audio-settings-panel" class="hidden mt-2.5 pt-2.5 border-t border-[#d4af37]/25 space-y-2 font-vazir text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[#ebd9b9]/85 text-[11px]">انتخاب فایل MP3 از گوشی:</span>
+          <label class="cursor-pointer bg-[#b8892c] hover:bg-[#cfa03c] text-[#29040b] font-semibold px-3 py-1 rounded-lg transition text-[11px]">
+            انتخاب فایل صوتی
+            <input type="file" accept="audio/*" class="hidden" onchange="handleCustomMp3Upload(event)" />
+          </label>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <input type="url" id="custom-mp3-url-input" placeholder="یا لینک مستقیم MP3 عشوه را وارد کنید..." dir="ltr"
+            class="flex-1 bg-[#1f0308]/90 border border-[#d4af37]/35 rounded-lg px-2.5 py-1.5 text-[11px] text-[#faf6ef] focus:outline-none focus:border-[#f5da87]" />
+          <button onclick="applyCustomAudioUrl()" class="bg-[#580e1c] hover:bg-[#731325] border border-[#d4af37]/40 text-[#f5da87] px-2.5 py-1.5 rounded-lg text-[11px] shrink-0">
+            پخش لینک
+          </button>
+        </div>
+      </div>
+
+      <!-- پخش‌کننده پشتیبان ظریف در صورت محدودیت دسترسی به سرور موسیقی -->
+      <div id="fallback-embed-box" class="hidden mt-2.5 pt-2 border-t border-[#d4af37]/25 text-center">
+        <p class="font-vazir text-[11px] text-[#f5da87] mb-1.5">
+          در صورت محدودیت شبکه برای پخش مستقیم، می‌توانید از پخش‌کننده زیر استفاده کنید یا فایل MP3 را از دکمه نت بالا انتخاب نمایید:
+        </p>
+        <div class="rounded-xl overflow-hidden border border-[#d4af37]/30 bg-black/50">
+          <iframe class="w-full h-16" src="https://www.youtube.com/embed/qbW-XIsYs40?autoplay=1&loop=1&playlist=qbW-XIsYs40" title="Bijan Mortazavi - Eshveh" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ۳. بدنه اصلی کارت دیجی‌پستال (Mobile-First Luxury Vertical Frame) ==================== -->
+  <main id="digipostal-main" class="w-full max-w-[480px] min-h-screen linen-paper shadow-[0_0_80px_rgba(0,0,0,0.85)] border-x border-[#d4af37]/35 relative pb-12 pt-20 px-4 sm:px-6 space-y-8">
+
+    <!-- ==================== بخش اول (Hero Card): سرلوحه، نام عروس و داماد و شعر ==================== -->
+    <section class="digi-section relative rounded-[28px] border-2 border-[#c9a34e]/45 bg-[#fcf9f2]/85 p-6 sm:p-8 text-center shadow-[0_12px_36px_rgba(74,21,30,0.08)] overflow-hidden">
+      <!-- گوشه‌سازی اسلیمی طلایی چهار گوشه -->
+      <div class="absolute top-2 right-2 w-10 h-10 border-t-2 border-r-2 border-[#b5892a]/60 rounded-tr-xl pointer-events-none"></div>
+      <div class="absolute top-2 left-2 w-10 h-10 border-t-2 border-l-2 border-[#b5892a]/60 rounded-tl-xl pointer-events-none"></div>
+      <div class="absolute bottom-2 right-2 w-10 h-10 border-b-2 border-r-2 border-[#b5892a]/60 rounded-br-xl pointer-events-none"></div>
+      <div class="absolute bottom-2 left-2 w-10 h-10 border-b-2 border-l-2 border-[#b5892a]/60 rounded-bl-xl pointer-events-none"></div>
+
+      <!-- ۱. سرلوحه با خط نستعلیق زرشکی یکدست -->
+      <p class="font-nastaliq text-[22px] sm:text-[26px] text-[#5c0d1f] mb-1">
+        به نام آفریننده پیوندهای آسمانی
+      </p>
+      <!-- ۲ و ۳. نام عروس و داماد در یک خط نستعلیق درشت و فامیلی‌ها با خط تیره در زیر نام‌ها با رنگ زرشکی یکدست -->
+      <div class="mt-2 mb-3 flex flex-col items-center">
+        <div class="inline-flex flex-col items-center">
+          <h1 class="font-nastaliq text-[44px] sm:text-[54px] text-[#5c0d1f] font-normal leading-[1.85] tracking-normal whitespace-nowrap drop-shadow-[0_1px_2px_rgba(92,13,31,0.12)]">
+            زهرا و محمد رضا
+          </h1>
+          <div class="flex items-center justify-center gap-3 sm:gap-4 -mt-3 sm:-mt-4">
+            <span class="font-nastaliq text-[25px] sm:text-[30px] text-[#5c0d1f]">بیاری</span>
+            <span class="font-nastaliq text-[25px] sm:text-[30px] text-[#5c0d1f]">ـ</span>
+            <span class="font-nastaliq text-[25px] sm:text-[30px] text-[#5c0d1f]">عبدی</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- جداکننده طلایی لوزی‌دار بالای شعر -->
+      <div class="mt-3 mb-1 flex items-center justify-center gap-3.5" aria-hidden="true">
+        <span class="h-[1.5px] w-20 sm:w-28 bg-gradient-to-l from-transparent to-[#b89648]"></span>
+        <span class="w-2.5 h-2.5 rotate-45 bg-[#b89648] shrink-0"></span>
+        <span class="h-[1.5px] w-20 sm:w-28 bg-gradient-to-r from-transparent to-[#b89648]"></span>
+      </div>
+
+      <!-- ۳. شعر یک‌خطی ساده بدون کادر و با سایز بزرگ‌تر -->
+      <p style="font-size: clamp(32px, 7.2vw, 45px);" class="font-nastaliq text-[#5c0d1f] my-1 leading-[2.2] whitespace-nowrap drop-shadow-[0_1px_1px_rgba(92,13,31,0.1)]">
+        باب دلمی بس که تورا خوب کشیدن
+      </p>
+
+      <!-- جداکننده طلایی لوزی‌دار پایین شعر -->
+      <div class="mt-1 mb-3 flex items-center justify-center gap-3.5" aria-hidden="true">
+        <span class="h-[1.5px] w-20 sm:w-28 bg-gradient-to-l from-transparent to-[#b89648]"></span>
+        <span class="w-2.5 h-2.5 rotate-45 bg-[#b89648] shrink-0"></span>
+        <span class="h-[1.5px] w-20 sm:w-28 bg-gradient-to-r from-transparent to-[#b89648]"></span>
+      </div>
+
+      <!-- ۴. جمله دعوت زیر جداکننده طلایی با خط نستعلیق زرشکی یکدست -->
+      <p class="font-nastaliq text-[23px] sm:text-[26px] text-[#5c0d1f] mt-2 leading-[2.1]">
+        در بزم عشق ما، حضور پرمهرتان روشنایی ست.
+      </p>
+
+      <!-- نشانگر اسکرول به پایین -->
+      <div class="mt-6 pt-2 flex flex-col items-center text-[#5c0d1f]/80">
+        <span class="font-nastaliq text-lg">به پایین بکشید</span>
+        <svg class="w-5 h-5 text-[#b5892a] animate-bounce mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== بخش دوم: تاریخ مراسم و شمارش معکوس زنده ==================== -->
+    <section class="digi-section relative rounded-[28px] velvet-bg text-[#faf6ef] p-6 sm:p-8 text-center shadow-[0_18px_45px_rgba(45,5,12,0.45)] border border-[#d4af37]/45 overflow-hidden">
+      <div class="absolute inset-2.5 border border-[#d4af37]/25 rounded-[22px] pointer-events-none"></div>
+
+      <p class="font-nastaliq text-2xl text-[#f3d678] mb-2">زمان برگزاری جشن وصال</p>
+
+      <!-- تاریخ و ساعت مراسم با خط نستعلیق -->
+      <div class="my-3 py-3 px-4 rounded-2xl bg-[#2e050d]/65 border border-[#d4af37]/30">
+        <p class="font-nastaliq text-3xl sm:text-4xl text-[#fff9ed]">
+          چهارشنبه ۲ دی
+        </p>
+        <div class="w-24 h-[1px] bg-[#d4af37]/40 mx-auto my-2"></div>
+        <p class="font-nastaliq text-2xl sm:text-3xl text-[#f3d678]">
+          ساعت ۱۹ الی ۲۳
+        </p>
+      </div>
+
+      <!-- باکس‌های شمارش معکوس زنده (روز، ساعت، دقیقه، ثانیه) -->
+      <div class="mt-5">
+        <p class="font-vazir text-xs text-[#ebd9b9]/85 mb-3">زمان باقی‌مانده تا آغاز جشن عاشقانه ما:</p>
+        <div class="grid grid-cols-4 gap-2 sm:gap-3" dir="ltr">
+          <div class="bg-[#29040b]/85 border border-[#d4af37]/40 rounded-2xl py-3 px-1 shadow-inner">
+            <span id="cd-days" class="font-vazir text-xl sm:text-2xl font-bold text-[#f5da87] block">۲۴</span>
+            <span class="font-vazir text-[11px] text-[#ebd9b9]/80">روز</span>
+          </div>
+          <div class="bg-[#29040b]/85 border border-[#d4af37]/40 rounded-2xl py-3 px-1 shadow-inner">
+            <span id="cd-hours" class="font-vazir text-xl sm:text-2xl font-bold text-[#f5da87] block">۰۰</span>
+            <span class="font-vazir text-[11px] text-[#ebd9b9]/80">ساعت</span>
+          </div>
+          <div class="bg-[#29040b]/85 border border-[#d4af37]/40 rounded-2xl py-3 px-1 shadow-inner">
+            <span id="cd-minutes" class="font-vazir text-xl sm:text-2xl font-bold text-[#f5da87] block">۰۰</span>
+            <span class="font-vazir text-[11px] text-[#ebd9b9]/80">دقیقه</span>
+          </div>
+          <div class="bg-[#29040b]/85 border border-[#d4af37]/40 rounded-2xl py-3 px-1 shadow-inner">
+            <span id="cd-seconds" class="font-vazir text-xl sm:text-2xl font-bold text-[#f5da87] block">۰۰</span>
+            <span class="font-vazir text-[11px] text-[#ebd9b9]/80">ثانیه</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- دکمه افزودن به تقویم -->
+      <div class="mt-5">
+        <button onclick="downloadIcsCalendar()"
+          class="inline-flex items-center justify-center gap-2 bg-gradient-to-l from-[#b8892c] to-[#edd072] hover:from-[#a67821] hover:to-[#e0c15e] text-[#2d050c] font-vazir text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span>افزودن به تقویم گوشی</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== بخش سوم: مکان برگزاری و مسیریابی (تالار دشت شقایق) ==================== -->
+    <section class="digi-section relative rounded-[28px] border-2 border-[#c9a34e]/45 bg-[#fcf9f2]/90 p-6 sm:p-8 text-center shadow-[0_12px_36px_rgba(74,21,30,0.08)]">
+      <div class="w-12 h-12 rounded-2xl bg-[#580e1c] text-[#f3d678] flex items-center justify-center mx-auto mb-2 shadow-md">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+      </div>
+
+      <h2 class="font-nastaliq text-3xl text-[#5c0d1f]">مکان برگزاری جشن</h2>
+      <p class="font-nastaliq text-2xl sm:text-3xl text-[#5c0d1f] mt-1">تالار دشت شقایق</p>
+
+      <!-- آدرس کامل با خط نستعلیق -->
+      <p class="font-nastaliq text-xl sm:text-2xl text-[#5c0d1f] mt-2 px-2">
+        تهران، کوهک، بلوار علیمرادی، نسیم ۱۰، تالار دشت شقایق
+      </p>
+
+      <!-- کارت پیش‌نمایش نقشه شماتیک -->
+      <div class="relative my-4 h-36 rounded-2xl overflow-hidden border border-[#c9a34e]/50 bg-[#efe6d6] flex items-center justify-center shadow-inner">
+        <svg class="absolute inset-0 w-full h-full opacity-45" viewBox="0 0 400 160" fill="none">
+          <path d="M0 40 Q120 35 220 70 T400 60" stroke="#b5892a" stroke-width="6"/>
+          <path d="M80 0 Q100 80 90 160" stroke="#c9a34e" stroke-width="5"/>
+          <path d="M260 0 Q250 90 280 160" stroke="#c9a34e" stroke-width="4"/>
+          <path d="M0 120 L400 105" stroke="#d4af37" stroke-width="3" stroke-dasharray="6 4"/>
+        </svg>
+        <div class="relative z-10 flex flex-col items-center">
+          <div class="w-10 h-10 rounded-full bg-[#580e1c] text-[#f5da87] flex items-center justify-center shadow-lg animate-bounce">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+          </div>
+          <span class="mt-1 bg-[#faf6ef]/95 border border-[#c9a34e]/50 px-3 py-0.5 rounded-full font-vazir text-[11px] font-semibold text-[#580e1c] shadow">
+            منطقه ۲۲ • کوهک • تالار دشت شقایق
+          </span>
+        </div>
+      </div>
+
+      <!-- دکمه‌های مسیریابی نشان، بلد، گوگل مپ و کپی آدرس -->
+      <div class="grid grid-cols-2 gap-2.5 font-vazir text-xs sm:text-sm mt-3">
+        <a href="https://neshan.org/maps/search/%D8%AA%D9%87%D8%B1%D8%A7%D9%86+%DA%A9%D9%88%D9%87%DA%A9+%D8%AA%D8%A7%D9%84%D8%A7%D8%B1+%D8%AF%D8%B4%D8%AA+%D8%B4%D9%82%D8%A7%DB%8C%D9%82"
+           target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-1.5 bg-[#580e1c] hover:bg-[#731325] text-[#faf6ef] py-2.5 px-3 rounded-xl shadow transition">
+          <span>مسیریابی با نشان</span>
+        </a>
+
+        <a href="https://balad.ir/search?query=%D8%AA%D9%87%D8%B1%D8%A7%D9%86+%DA%A9%D9%88%D9%87%DA%A9+%D8%AA%D8%A7%D9%84%D8%A7%D8%B1+%D8%AF%D8%B4%D8%AA+%D8%B4%D9%82%D8%A7%DB%8C%D9%82"
+           target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-1.5 bg-[#580e1c] hover:bg-[#731325] text-[#faf6ef] py-2.5 px-3 rounded-xl shadow transition">
+          <span>مسیریابی با بلد</span>
+        </a>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=%D8%AA%D9%87%D8%B1%D8%A7%D9%86+%DA%A9%D9%88%D9%87%DA%A9+%D8%A8%D9%84%D9%88%D8%A7%D8%B1+%D8%B9%D9%84%DB%8C%D9%85%D8%B1%D8%A7%D8%AF%DB%8C+%D9%86%D8%B3%DB%8C%D9%85+10+%D8%AA%D8%A7%D9%84%D8%A7%D8%B1+%D8%AF%D8%B4%D8%AA+%D8%B4%D9%82%D8%A7%DB%8C%D9%82"
+           target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-1.5 bg-[#f2e8d7] hover:bg-[#e7d8be] text-[#580e1c] border border-[#c9a34e]/55 py-2.5 px-3 rounded-xl font-medium transition">
+          <span>گوگل مپ</span>
+        </a>
+
+        <button onclick="copyVenueAddress()"
+           class="flex items-center justify-center gap-1.5 bg-[#f2e8d7] hover:bg-[#e7d8be] text-[#580e1c] border border-[#c9a34e]/55 py-2.5 px-3 rounded-xl font-medium transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+          </svg>
+          <span>کپی آدرس</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== بخش چهارم: اعلام حضور (RSVP) و یادداشت تبریک ==================== -->
+    <section class="digi-section relative rounded-[28px] border-2 border-[#c9a34e]/45 bg-[#fcf9f2]/90 p-6 sm:p-8 text-center shadow-[0_12px_36px_rgba(74,21,30,0.08)]">
+      <!-- جمله درخواستی کاربر با نستعلیق ریزتر در بخش پایینی -->
+      <p class="font-nastaliq text-xl sm:text-2xl text-[#5c0d1f] mb-4">
+        چنانچه سعادت میزبانی شما را نداریم، لطفا اطلاع دهید
+      </p>
+
+      <!-- فرم تعاملی ثبت حضور و یادداشت تبریک -->
+      <form id="rsvp-card-form" onsubmit="handleRsvpSubmit(event)" class="space-y-3 text-right font-vazir text-xs sm:text-sm">
+        <div>
+          <label class="block text-[#580e1c] font-semibold mb-1">نام و نام خانوادگی شما:</label>
+          <input type="text" id="rsvp-guest-name" required placeholder="مثال: خانواده محترم رضایی"
+            class="w-full bg-white border border-[#c9a34e]/55 rounded-xl px-3.5 py-2.5 text-[#4a151e] focus:outline-none focus:border-[#580e1c]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[#580e1c] font-semibold mb-1">وضعیت حضور:</label>
+            <select id="rsvp-attendance" onchange="toggleGuestCountField()"
+              class="w-full bg-white border border-[#c9a34e]/55 rounded-xl px-3 py-2.5 text-[#4a151e] focus:outline-none focus:border-[#580e1c]">
+              <option value="attending">با کمال میل تشریف می‌آورم</option>
+              <option value="not-attending">متاسفانه سعادت حضور ندارم</option>
+            </select>
+          </div>
+          <div id="rsvp-count-box">
+            <label class="block text-[#580e1c] font-semibold mb-1">تعداد نفرات:</label>
+            <select id="rsvp-guests-num"
+              class="w-full bg-white border border-[#c9a34e]/55 rounded-xl px-3 py-2.5 text-[#4a151e] focus:outline-none focus:border-[#580e1c]">
+              <option value="۱ نفر">۱ نفر</option>
+              <option value="۲ نفر" selected>۲ نفر</option>
+              <option value="۳ نفر">۳ نفر</option>
+              <option value="۴ نفر">۴ نفر</option>
+              <option value="۵ نفر به بالا">۵ نفر به بالا</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[#580e1c] font-semibold mb-1">یادداشت تبریک برای زهرا و محمدرضا (اختیاری):</label>
+          <textarea id="rsvp-wish-text" rows="2" placeholder="آرزوی خوشبختی و عشق جاودان برای شما..."
+            class="w-full bg-white border border-[#c9a34e]/55 rounded-xl px-3.5 py-2 text-[#4a151e] focus:outline-none focus:border-[#580e1c]"></textarea>
+        </div>
+
+        <div class="pt-1 flex flex-col sm:flex-row gap-2">
+          <button type="submit"
+            class="flex-1 bg-[#580e1c] hover:bg-[#731325] text-[#faf6ef] font-semibold py-2.5 px-4 rounded-xl shadow-md transition">
+            ثبت پاسخ و یادداشت
+          </button>
+          <button type="button" onclick="shareViaWhatsapp()"
+            class="bg-[#f2e8d7] hover:bg-[#e5d5bc] text-[#580e1c] border border-[#c9a34e]/60 font-medium py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-1.5">
+            <span>ارسال در واتساپ / پیامک</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- دیوار دل‌نوشته‌ها و تبریک‌های ثبت‌شده -->
+      <div id="wishes-wall" class="mt-6 pt-4 border-t border-[#c9a34e]/35 text-right space-y-2.5">
+        <p class="font-nastaliq text-xl text-[#580e1c] text-center">یادداشت‌های محبت‌آمیز مهمانان</p>
+        <div id="wishes-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+          <div class="bg-[#f6efe2] border border-[#d4af37]/30 rounded-xl p-3 font-vazir text-xs">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-[#580e1c]">خانواده بیاری و عبدی</span>
+              <span class="text-[10px] text-[#8c5e24]">میزبانان جشن</span>
+            </div>
+            <p class="text-[#5c232d] leading-relaxed">چشم‌به‌راه قدم‌های سبز و پرمهرتان در شب آغاز زندگی مشترکمان هستیم.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- فوتر پایانی کارت -->
+    <footer class="text-center pt-2 pb-4">
+      <p class="font-nastaliq text-2xl text-[#5c0d1f]">با سپاس و احترام فراوان</p>
+      <p class="font-vazir text-[11px] text-[#7a3b2e] mt-1">زهرا بیاری و محمد رضا عبدی • چهارشنبه ۲ دی ۱۴۰۵</p>
+    </footer>
+
+  </main>
+
+  <!-- باکس اعلان شیشه‌ای (Toast) -->
+  <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#2b050c]/95 text-[#f7e29c] border border-[#d4af37]/60 px-5 py-2.5 rounded-full shadow-2xl font-vazir text-xs sm:text-sm z-50 transition-all duration-300 opacity-0 pointer-events-none translate-y-4 text-center max-w-[90vw]">
+    اعلان
+  </div>
+
+  <script>
+    // ==================== متغیرهای وضعیت ====================
+    let isGateOpened = false;
+    let isMusicPlaying = false;
+    let fallbackIndex = 0;
+
+    // فهرست سرورهای پخش آنلاین آهنگ «عشوه - بیژن مرتضوی»
+    const eshvehTrackSources = [
+      'https://dl.gisomusic.com/Music/1402/06/14/Bijan%20Mortazavi%20-%20Eshveh.mp3',
+      'https://dl2.sarimusic.net/Old/1396/08/09/Bi/Bijan%20Mortazavi%20-%20Bijan%202%20(Khodaye%20Mastoon)/Bijan%20Mortazavi%20-%20Bijan%202%20(Khodaye%20Mastoon)/07-%20Eshveh.mp3',
+      'https://bkalam.ir/wp-content/uploads/2024/03/Bijan-Mortazavi-Eshveh.mp3'
+    ];
+
+    // تبدیل اعداد انگلیسی به فارسی
+    function toPersianDigits(num) {
+      const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(num).replace(/\d/g, d => persianDigits[d]);
+    }
+
+    // نمایش پیام اعلان زیبا (بدون alert)
+    function showNotification(msg) {
+      const toast = document.getElementById('toast-notification');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 3400);
+    }
+
+    // تولید ذرات طلایی شناور در صفحه
+    function spawnGoldSparkles() {
+      const container = document.getElementById('sparkles-layer');
+      for (let i = 0; i < 20; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'gold-sparkle';
+        const size = Math.random() * 5 + 3;
+        spark.style.width = size + 'px';
+        spark.style.height = size + 'px';
+        spark.style.left = Math.random() * 100 + 'vw';
+        spark.style.animationDuration = (Math.random() * 9 + 9) + 's';
+        spark.style.animationDelay = (Math.random() * 8) + 's';
+        container.appendChild(spark);
+      }
+    }
+
+    // ==================== گشایش پاکت مخملی و شروع پخش آهنگ عشوه ====================
+    async function openDigitalInvitation() {
+      if (isGateOpened) return;
+      isGateOpened = true;
+
+      const gate = document.getElementById('velvet-gate');
+      gate.classList.add('gate-opened');
+
+      // نمایش نوار موسیقی شناور در بالای صفحه
+      const pill = document.getElementById('floating-music-pill');
+      pill.classList.remove('opacity-0', '-translate-y-6', 'pointer-events-none');
+      pill.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+
+      // فعال‌سازی انیمیشن ظاهر شدن بخش‌های دیجی‌پستال
+      setTimeout(() => {
+        observeDigiSections();
+      }, 450);
+
+      // شروع پخش مستقیم آهنگ «عشوه - بیژن مرتضوی»
+      await playMusic();
+    }
+
+    // ==================== مدیریت پخش HTML5 Audio آهنگ عشوه بیژن مرتضوی ====================
+    function setupAudioListeners() {
+      const audioEl = document.getElementById('eshveh-audio-el');
+      const badge = document.getElementById('audio-source-badge');
+      const bar = document.getElementById('pill-progress-bar');
+
+      audioEl.addEventListener('waiting', () => {
+        badge.textContent = 'در حال بارگذاری...';
+      });
+
+      audioEl.addEventListener('playing', () => {
+        isMusicPlaying = true;
+        badge.textContent = 'در حال پخش';
+        document.getElementById('fallback-embed-box').classList.add('hidden');
+        refreshMusicControls();
+      });
+
+      audioEl.addEventListener('pause', () => {
+        isMusicPlaying = false;
+        badge.textContent = 'متوقف شد';
+        refreshMusicControls();
+      });
+
+      audioEl.addEventListener('timeupdate', () => {
+        if (audioEl.duration && !isNaN(audioEl.duration)) {
+          bar.style.width = ((audioEl.currentTime / audioEl.duration) * 100) + '%';
+        }
+      });
+
+      // در صورت خطا در یکی از لینک‌ها، سوییچ خودکار به لینک بعدی
+      audioEl.addEventListener('error', () => {
+        fallbackIndex++;
+        if (fallbackIndex < eshvehTrackSources.length) {
+          audioEl.src = eshvehTrackSources[fallbackIndex];
+          audioEl.load();
+          audioEl.play().catch(() => {});
+        } else {
+          badge.textContent = 'پخش پشتیبان';
+          document.getElementById('fallback-embed-box').classList.remove('hidden');
+        }
+      });
+    }
+
+    async function playMusic() {
+      const audioEl = document.getElementById('eshveh-audio-el');
+      try {
+        await audioEl.play();
+        isMusicPlaying = true;
+        refreshMusicControls();
+      } catch (e) {
+        // تلاش مجدد با لینک جایگزین در صورت مسدود بودن سرور اول
+        fallbackIndex++;
+        if (fallbackIndex < eshvehTrackSources.length) {
+          audioEl.src = eshvehTrackSources[fallbackIndex];
+          audioEl.load();
+          try {
+            await audioEl.play();
+            isMusicPlaying = true;
+            refreshMusicControls();
+            return;
+          } catch (err) {}
+        }
+        document.getElementById('fallback-embed-box').classList.remove('hidden');
+      }
+    }
+
+    function pauseMusic() {
+      const audioEl = document.getElementById('eshveh-audio-el');
+      audioEl.pause();
+      isMusicPlaying = false;
+      refreshMusicControls();
+    }
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        pauseMusic();
+      } else {
+        playMusic();
+      }
+    }
+
+    function seekAudioTrack(event) {
+      const audioEl = document.getElementById('eshveh-audio-el');
+      if (!audioEl.duration || isNaN(audioEl.duration)) return;
+      const rect = event.currentTarget.getBoundingClientRect();
+      // پشتیبانی از جهت راست‌به‌چپ (RTL)
+      const clickRatio = Math.max(0, Math.min(1, (rect.right - event.clientX) / rect.width));
+      audioEl.currentTime = clickRatio * audioEl.duration;
+    }
+
+    function refreshMusicControls() {
+      const playIcon = document.getElementById('pill-icon-play');
+      const pauseIcon = document.getElementById('pill-icon-pause');
+      const eq = document.getElementById('eq-container');
+
+      if (isMusicPlaying) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        eq.classList.remove('paused');
+      } else {
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        eq.classList.add('paused');
+      }
+    }
+
+    function toggleAudioSettingsPanel() {
+      const panel = document.getElementById('audio-settings-panel');
+      panel.classList.toggle('hidden');
+    }
+
+    // آپلود فایل صوتی MP3 دلخواه از حافظه گوشی
+    function handleCustomMp3Upload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const fileUrl = URL.createObjectURL(file);
+      const audioEl = document.getElementById('eshveh-audio-el');
+      audioEl.src = fileUrl;
+      audioEl.load();
+      document.getElementById('audio-source-badge').textContent = 'فایل MP3 شما';
+      document.getElementById('fallback-embed-box').classList.add('hidden');
+      document.getElementById('audio-settings-panel').classList.add('hidden');
+      playMusic();
+      showNotification('فایل صوتی انتخاب‌شده در حال پخش است');
+    }
+
+    // اعمال لینک مستقیم MP3 واردشده توسط کاربر
+    function applyCustomAudioUrl() {
+      const input = document.getElementById('custom-mp3-url-input');
+      const url = input.value.trim();
+      if (!url) {
+        showNotification('لطفاً لینک مستقیم فایل MP3 را وارد کنید');
+        return;
+      }
+      const audioEl = document.getElementById('eshveh-audio-el');
+      audioEl.src = url;
+      audioEl.load();
+      document.getElementById('audio-source-badge').textContent = 'لینک سفارشی';
+      document.getElementById('fallback-embed-box').classList.add('hidden');
+      document.getElementById('audio-settings-panel').classList.add('hidden');
+      playMusic();
+      showNotification('در حال پخش لینک جدید...');
+    }
+
+    // ==================== شمارش معکوس زنده تا چهارشنبه ۲ دی ۱۴۰۵ ساعت ۱۹:۰۰ ====================
+    function updateCountdownTimer() {
+      // چهارشنبه ۲ دی ۱۴۰۵ برابر با ۲۳ دسامبر ۲۰۲۶ ساعت ۱۹:۰۰ به وقت تهران (+03:30)
+      const targetTime = new Date('2026-12-23T19:00:00+03:30').getTime();
+      const now = Date.now();
+      const diff = Math.max(0, targetTime - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = toPersianDigits(String(days).padStart(2, '0'));
+      document.getElementById('cd-hours').textContent = toPersianDigits(String(hours).padStart(2, '0'));
+      document.getElementById('cd-minutes').textContent = toPersianDigits(String(minutes).padStart(2, '0'));
+      document.getElementById('cd-seconds').textContent = toPersianDigits(String(seconds).padStart(2, '0'));
+    }
+
+    // ==================== مشاهده‌گر اسکرول بخش‌های کارت ====================
+    function observeDigiSections() {
+      const sections = document.querySelectorAll('.digi-section');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    // ==================== کپی آدرس تالار ====================
+    function copyVenueAddress() {
+      const addr = 'تهران، کوهک، بلوار علیمرادی، نسیم ۱۰، تالار دشت شقایق';
+      const ta = document.createElement('textarea');
+      ta.value = addr;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showNotification('نشانی تالار دشت شقایق کپی شد');
+      } catch (e) {
+        showNotification(addr);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== دانلود فایل رویداد تقویم (.ics) ====================
+    function downloadIcsCalendar() {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Zahra & Mohammad Reza Wedding//FA',
+        'BEGIN:VEVENT',
+        'DTSTART:20261223T153000Z',
+        'DTEND:20261223T193000Z',
+        'SUMMARY:جشن عروسی زهرا بیاری و محمد رضا عبدی',
+        'DESCRIPTION:باب دلمی بس که تورا خوب کشیدن - حضور سبزتان زینت بخش جشن عاشقانه ماست',
+        'LOCATION:تهران، کوهک، بلوار علیمرادی، نسیم ۱۰، تالار دشت شقایق',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Wedding-Zahra-MohammadReza.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showNotification('رویداد جشن در فایل تقویم ذخیره شد');
+    }
+
+    // ==================== مدیریت فرم RSVP و دیوار تبریک ====================
+    function toggleGuestCountField() {
+      const status = document.getElementById('rsvp-attendance').value;
+      const box = document.getElementById('rsvp-count-box');
+      if (status === 'attending') {
+        box.classList.remove('opacity-40', 'pointer-events-none');
+      } else {
+        box.classList.add('opacity-40', 'pointer-events-none');
+      }
+    }
+
+    function handleRsvpSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('rsvp-guest-name').value.trim();
+      const status = document.getElementById('rsvp-attendance').value;
+      const count = document.getElementById('rsvp-guests-num').value;
+      const wish = document.getElementById('rsvp-wish-text').value.trim();
+
+      if (!name) return;
+
+      const badgeText = status === 'attending' ? `حضور قطعی (${count})` : 'اطلاع‌رسانی عدم حضور';
+      const msgText = wish || (status === 'attending'
+        ? 'با آرزوی خوشبختی و سعادت برای زهرا و محمدرضای عزیز؛ مشتاق دیدار شما هستیم.'
+        : 'با آرزوی بهترین‌ها و خوشبختی روزافزون برای شما زوج عزیز.');
+
+      const list = document.getElementById('wishes-list');
+      const card = document.createElement('div');
+      card.className = 'bg-white border border-[#d4af37]/40 rounded-xl p-3 font-vazir text-xs shadow-sm';
+      card.innerHTML = `
+        <div class="flex items-center justify-between mb-1">
+          <span class="font-bold text-[#580e1c]"></span>
+          <span class="text-[10px] bg-[#f5ede0] text-[#7a3b2e] px-2 py-0.5 rounded-full"></span>
+        </div>
+        <p class="text-[#4a151e] leading-relaxed"></p>
+      `;
+      card.querySelector('span.font-bold').textContent = name;
+      card.querySelector('span.rounded-full').textContent = badgeText;
+      card.querySelector('p').textContent = msgText;
+
+      list.prepend(card);
+      document.getElementById('rsvp-card-form').reset();
+      toggleGuestCountField();
+      showNotification(`سپاسگزاریم ${name} عزیز؛ پیام و وضعیت شما ثبت شد.`);
+    }
+
+    function shareViaWhatsapp() {
+      const name = document.getElementById('rsvp-guest-name').value.trim() || 'مهمان عزیز';
+      const status = document.getElementById('rsvp-attendance').value;
+      const count = document.getElementById('rsvp-guests-num').value;
+      const wish = document.getElementById('rsvp-wish-text').value.trim();
+
+      const statusPhrase = status === 'attending'
+        ? `با کمال میل در جشن عروسی شما تشریف می‌آوریم (${count}).`
+        : 'متاسفانه سعادت حضور در جشن را نداریم و از دور برایتان آرزوی خوشبختی می‌کنیم.';
+
+      const fullText = `سلام به زهرا و محمدرضای عزیز 💐\nاز طرف: ${name}\n${statusPhrase}${wish ? '\nیادداشت: ' + wish : ''}`;
+      const url = `https://wa.me/?text=${encodeURIComponent(fullText)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // مقداردهی اولیه هنگام بارگذاری صفحه
+    window.addEventListener('DOMContentLoaded', () => {
+      setupAudioListeners();
+      spawnGoldSparkles();
+      updateCountdownTimer();
+      setInterval(updateCountdownTimer, 1000);
+    });
+  </script>
+</body>
+</html>
